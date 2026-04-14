@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketingový přehled — Březen 2026</title>
+  <style>
+    /* ── RESET + ROOT ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:        #5C2450;
+      --brand-light:  #7a3a6c;
+      --brand-dark:   #3e1836;
+      --accent:       #e6a817;
+      --success:      #22c55e;
+      --warning:      #f59e0b;
+      --danger:       #ef4444;
+      --info:         #3b82f6;
+      --bg:           #f4f5f7;
+      --card:         #ffffff;
+      --text:         #1e1e2f;
+      --text-muted:   #6b7280;
+      --border:       #e5e7eb;
+      --sidebar-w:    260px;
+      --radius:       12px;
+    }
+
+    [data-theme="dark"] {
+      --bg:           #0f1117;
+      --card:         #1a1c25;
+      --text:         #e4e4e7;
+      --text-muted:   #9ca3af;
+      --border:       #2d2f3a;
+      --brand-light:  #9b6490;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand) 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+    .sidebar.hidden { transform: translateX(-100%); }
+
+    .sidebar-logo {
+      padding: 1.5rem 1.25rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sidebar-logo h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #fff;
+      margin-bottom: 0.15rem;
+    }
+    .sidebar-logo span {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-section-label {
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding: 0.9rem 1.25rem 0.3rem;
+    }
+
+    .sidebar-reports,
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      padding: 0.25rem 0.75rem;
+    }
+    .sidebar-reports a,
+    .sidebar-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 7px;
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: background 0.15s, color 0.15s;
+    }
+    .sidebar-reports a:hover,
+    .sidebar-nav a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .sidebar-reports a.report-active,
+    .sidebar-nav a.active {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      font-weight: 700;
+    }
+    .sidebar-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 0.5rem 1.25rem;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 1rem 1.25rem;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.5;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* ── MAIN CONTENT ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 0.75rem; }
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--text);
+      padding: 0.25rem;
+    }
+    .topbar h1 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+    .topbar-subtitle { font-size: 0.78rem; color: var(--text-muted); }
+    .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
+    .theme-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.15s;
+    }
+    .theme-btn:hover { background: var(--border); }
+    .badge-period {
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* ── PAGE CONTENT ── */
+    .content { padding: 1.5rem 1.75rem 3rem; }
+
+    /* ── SECTION TITLES ── */
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    .section-header:first-child { margin-top: 0; }
+    .section-header h2 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .section-header .line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── KPI GRID ── */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.3rem;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--info);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .kpi-card.c-success { border-left-color: var(--success); }
+    .kpi-card.c-warning { border-left-color: var(--warning); }
+    .kpi-card.c-accent  { border-left-color: var(--accent); }
+    .kpi-card.c-brand   { border-left-color: var(--brand); }
+    .kpi-card.c-danger  { border-left-color: var(--danger); }
+    .kpi-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .kpi-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* ── AMBER / ACCENT HIGHLIGHT BOX ── */
+    .highlight-box {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.3rem;
+      margin-bottom: 1.25rem;
+    }
+    [data-theme="dark"] .highlight-box {
+      background: #1f1a0a;
+      border-color: #7c5a10;
+    }
+    .highlight-box .hl-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #b45309;
+      margin-bottom: 0.3rem;
+    }
+    [data-theme="dark"] .highlight-box .hl-title { color: var(--accent); }
+    .highlight-box p {
+      font-size: 0.875rem;
+      color: #78350f;
+      line-height: 1.6;
+    }
+    [data-theme="dark"] .highlight-box p { color: #fcd34d; }
+
+    /* ── CHANNEL GRID ── */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .ch-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .ch-header {
+      padding: 0.75rem 1rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ch-name { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .ch-badge {
+      font-size: 0.63rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .ch-body { padding: 0.75rem 1rem; }
+    .ch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.25rem 0;
+      border-bottom: 1px solid var(--bg);
+      font-size: 0.8rem;
+    }
+    .ch-row:last-child { border-bottom: none; }
+    .ch-row .lbl { color: var(--text-muted); }
+    .ch-row .val { font-weight: 600; color: var(--text); text-align: right; }
+    .ch-comment {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-style: italic;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+      margin-top: 0.35rem;
+      line-height: 1.45;
+    }
+
+    /* Channel top-border colors */
+    .ch-blue   { border-top: 3px solid #3b82f6; }
+    .ch-red    { border-top: 3px solid #ef4444; }
+    .ch-orange { border-top: 3px solid #f97316; }
+    .ch-crimson{ border-top: 3px solid #dc2626; }
+    .ch-green  { border-top: 3px solid #22c55e; }
+    .ch-gray   { border-top: 3px solid #94a3b8; }
+
+    /* Badge variants */
+    .b-blue   { background: #eff6ff; color: #1d4ed8; }
+    .b-red    { background: #fef2f2; color: #b91c1c; }
+    .b-orange { background: #fff7ed; color: #c2410c; }
+    .b-green  { background: #f0fdf4; color: #15803d; }
+    .b-gray   { background: #f1f5f9; color: #475569; }
+
+    /* ── TABLE CARD ── */
+    .table-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      margin-bottom: 1.25rem;
+    }
+    .table-card table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    .table-card thead th {
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 0.65rem 1rem;
+      text-align: left;
+      border-bottom: 2px solid var(--border);
+    }
+    .table-card tbody tr:hover { background: var(--bg); }
+    .table-card tbody td {
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .table-card tbody tr:last-child td { border-bottom: none; }
+    .td-oblast { font-weight: 600; white-space: nowrap; }
+    .td-vidim  { color: var(--text-muted); font-size: 0.81rem; }
+    .pill {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      margin-right: 0.3rem;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* ── REPORT LINK CARDS ── */
+    .reports-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .rep-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .rep-card:hover {
+      border-color: var(--brand-light);
+      box-shadow: 0 4px 14px rgba(92,36,80,0.13);
+      transform: translateY(-2px);
+    }
+    .rep-icon { font-size: 1.35rem; }
+    .rep-title { font-size: 0.81rem; font-weight: 700; line-height: 1.3; }
+    .rep-dest  { font-size: 0.68rem; color: var(--text-muted); }
+    .rep-arrow { margin-top: auto; font-size: 0.72rem; color: var(--brand); font-weight: 600; }
+
+    /* ── FOOTER ── */
+    .page-footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      padding: 1rem 1.75rem 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: auto;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .kpi-grid     { grid-template-columns: repeat(2, 1fr); }
+      .channel-grid { grid-template-columns: repeat(2, 1fr); }
+      .reports-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 900px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-btn { display: block; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid     { grid-template-columns: 1fr; }
+      .channel-grid { grid-template-columns: 1fr; }
+      .reports-grid { grid-template-columns: repeat(2, 1fr); }
+      .content { padding: 1rem; }
+    }
+    @media (max-width: 400px) {
+      .reports-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <h2>DIAMOND PLUS</h2>
+    <span>Království TianDe</span>
+  </div>
+
+  <div class="sidebar-section-label">Reporty</div>
+  <nav class="sidebar-reports">
+    <a href="https://rkonfal.github.io/diamond-plus-portal/"><span>🏠</span> Portál</a>
+    <a href="https://rkonfal.github.io/diamond-plus-report/"><span>💰</span> Hospodaření</a>
+    <a href="https://rkonfal.github.io/inventory-dashboard/"><span>📋</span> Sklad</a>
+    <a href="https://rkonfal.github.io/4px-kpi-dashboard/"><span>📊</span> Expedice</a>
+    <a href="https://rkonfal.github.io/4px-carriers/"><span>🚚</span> Přepravci</a>
+    <a href="https://rkonfal.github.io/eshop-dashboard/"><span>🛒</span> E-shop</a>
+    <a href="https://rkonfal.github.io/4px-obalovy-material/"><span>📦</span> Obaly</a>
+    <a href="https://rkonfal.github.io/balicky-dashboard/"><span>🎁</span> Balíčky</a>
+    <a href="https://rkonfal.github.io/skupiny-dashboard/"><span>👥</span> Skupiny</a>
+    <a href="https://rkonfal.github.io/expirace-dashboard/"><span>⏰</span> Expirace</a>
+    <a href="https://rkonfal.github.io/novi-zakaznici/"><span>👤</span> Noví zákazníci</a>
+    <a href="https://rkonfal.github.io/reklamy-dashboard/"><span>📢</span> Reklamy</a>
+    <a href="https://rkonfal.github.io/sms-dashboard/"><span>📱</span> SMS</a>
+    <a href="https://rkonfal.github.io/klaviyo-dashboard/"><span>📧</span> Klaviyo</a>
+    <a href="https://rkonfal.github.io/marketing-prehled/" class="report-active"><span>📈</span> Marketing přehled</a>
+  </nav>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">Na stránce</div>
+  <nav class="sidebar-nav">
+    <a href="#kpi" class="active">KPI přehled</a>
+    <a href="#kanalove-karty">Kanálové karty</a>
+    <a href="#zaver">Co z toho plyne</a>
+    <a href="#reporty">Detailní reporty</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    Vygenerováno 14.04.2026<br>
+    Březen 2026 · Warehouse + GA4 + Platformy
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main" id="main">
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div>
+        <div class="topbar h1" style="font-size:1.05rem;font-weight:700;">Marketingový přehled</div>
+        <div class="topbar-subtitle">Konsolidovaná atribuce a výkon kanálů</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="theme-btn" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">🌙 Tmavý režim</button>
+      <span class="badge-period">Březen 2026</span>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+
+    <!-- ── KPI CARDS ── -->
+    <div id="kpi" class="section-header">
+      <h2>Klíčové metriky</h2>
+      <div class="line"></div>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card c-brand">
+        <div class="kpi-label">Skutečné tržby</div>
+        <div class="kpi-value">16,13 mil. Kč</div>
+        <div class="kpi-sub">Warehouse · ABRA Flexi P&amp;L</div>
+      </div>
+      <div class="kpi-card c-success">
+        <div class="kpi-label">Noví zákazníci</div>
+        <div class="kpi-value">~551</div>
+        <div class="kpi-sub">Odhad dle skupin · 12 081 objednávek · AOV 1 457 Kč</div>
+      </div>
+      <div class="kpi-card c-warning">
+        <div class="kpi-label">Součet platform attribution</div>
+        <div class="kpi-value">21,64 mil. Kč</div>
+        <div class="kpi-sub">134 % warehouse — kanály se překrývají!</div>
+      </div>
+      <div class="kpi-card c-accent">
+        <div class="kpi-label">GA4 zachycené tržby</div>
+        <div class="kpi-value">13,82 mil. Kč</div>
+        <div class="kpi-sub">86 % warehouse · last-click model</div>
+      </div>
+    </div>
+
+    <!-- ── HLAVNÍ ZÁVĚR ── -->
+    <div class="highlight-box">
+      <div class="hl-title">Hlavní závěr</div>
+      <p>Nejsilnější atribuovaný kanál je Meta, ale s velkým rozdílem proti GA4. Google Ads a Sklik naopak vypadají konzistentněji. Silné jsou i Klaviyo, SMS a affiliate, které dohromady tvoří významnou část výkonu. Součet kanálů se nesmí sčítat jako čistý obrat — jeden nákup je často připsaný více zdrojům současně.</p>
+    </div>
+
+    <!-- ── CHANNEL CARDS ── -->
+    <div id="kanalove-karty" class="section-header">
+      <h2>Přehled kanálů</h2>
+      <div class="line"></div>
+    </div>
+    <div class="channel-grid">
+
+      <!-- Meta Ads -->
+      <div class="ch-card ch-blue">
+        <div class="ch-header">
+          <span class="ch-name">Meta Ads</span>
+          <span class="ch-badge b-blue">Social Paid</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Platform attribution</span><span class="val">8,27 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">GA4 last click</span><span class="val">641 tis. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Spend</span><span class="val">148 622 Kč</span></div>
+          <div class="ch-row"><span class="lbl">ROAS (platf.)</span><span class="val">55,6×</span></div>
+          <div class="ch-row"><span class="lbl">ROAS (GA4)</span><span class="val">4,3×</span></div>
+          <div class="ch-comment">Velký atribuční překryv — Meta si přisuzuje retargeting i organické nákupy. GA4 číst jako spodní hranici.</div>
+        </div>
+      </div>
+
+      <!-- Google Ads -->
+      <div class="ch-card ch-red">
+        <div class="ch-header">
+          <span class="ch-name">Google Ads + Sklik</span>
+          <span class="ch-badge b-red">Search Paid</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Platform attribution</span><span class="val">2,80 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">GA4 last click</span><span class="val">4,46 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Spend Google</span><span class="val">~77 000 Kč</span></div>
+          <div class="ch-row"><span class="lbl">Spend Sklik</span><span class="val">7 570 Kč</span></div>
+          <div class="ch-row"><span class="lbl">Sklik (GA4)</span><span class="val">~1,42 mil. Kč</span></div>
+          <div class="ch-comment">GA4 přisuzuje více než platforma — konzistentní kanál. Sklik za 7 570 Kč extrémně efektivní (ROAS ~187×).</div>
+        </div>
+      </div>
+
+      <!-- Klaviyo -->
+      <div class="ch-card ch-orange">
+        <div class="ch-header">
+          <span class="ch-name">Klaviyo</span>
+          <span class="ch-badge b-orange">Email</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Klaviyo attribution</span><span class="val">4,20 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">GA4 last click</span><span class="val">350 tis. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Spend</span><span class="val">~0 Kč</span></div>
+          <div class="ch-row"><span class="lbl">ROAS</span><span class="val">∞</span></div>
+          <div class="ch-row"><span class="lbl">Březnové kampaně</span><span class="val">61</span></div>
+          <div class="ch-comment">Email drží retenci a opakované nákupy. Zákazníci otvírají mail a pak nakoupí přes jiný zdroj.</div>
+        </div>
+      </div>
+
+      <!-- SMS -->
+      <div class="ch-card ch-crimson">
+        <div class="ch-header">
+          <span class="ch-name">SMS</span>
+          <span class="ch-badge b-red">SMS Marketing</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Warehouse attribution</span><span class="val">3,17 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Spend</span><span class="val">~150 000 Kč</span></div>
+          <div class="ch-row"><span class="lbl">ROAS (est.)</span><span class="val">~21×</span></div>
+          <div class="ch-row"><span class="lbl">Kampaně v březnu</span><span class="val">2</span></div>
+          <div class="ch-comment">Silný krátkodobý prodejní boost. Jen 2 kampaně a přesto třetí největší atribuovaný kanál.</div>
+        </div>
+      </div>
+
+      <!-- Affiliate -->
+      <div class="ch-card ch-green">
+        <div class="ch-header">
+          <span class="ch-name">Affiliate</span>
+          <span class="ch-badge b-green">Partnerský program</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Affiliate attribution</span><span class="val">3,20 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Aktivní partneři</span><span class="val">292</span></div>
+          <div class="ch-row"><span class="lbl">Schválené provize</span><span class="val">75 159 Kč</span></div>
+          <div class="ch-row"><span class="lbl">ROAS (provize)</span><span class="val">~42×</span></div>
+          <div class="ch-comment">Síť 292 partnerů stále přináší významný objem. Provize 75 tis. za 3,2 mil. atribuovaných tržeb.</div>
+        </div>
+      </div>
+
+      <!-- Organic / Direct / Referral -->
+      <div class="ch-card ch-gray">
+        <div class="ch-header">
+          <span class="ch-name">Organic / Direct / Referral</span>
+          <span class="ch-badge b-gray">GA4 Last Click</span>
+        </div>
+        <div class="ch-body">
+          <div class="ch-row"><span class="lbl">Direct (GA4)</span><span class="val">7,81 mil. Kč</span></div>
+          <div class="ch-row"><span class="lbl">Google Organic</span><span class="val">—</span></div>
+          <div class="ch-row"><span class="lbl">Facebook referral</span><span class="val">—</span></div>
+          <div class="ch-row"><span class="lbl">Email referral</span><span class="val">—</span></div>
+          <div class="ch-row"><span class="lbl">Spend</span><span class="val">0 Kč</span></div>
+          <div class="ch-comment">Direct je nejsilnější GA4 kanál — zahrnuje přímé vstupy i dark social. Organika v SEO přehledu.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── CO Z TOHO PLYNE ── -->
+    <div id="zaver" class="section-header">
+      <h2>Co z toho plyne</h2>
+      <div class="line"></div>
+    </div>
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Oblast</th>
+            <th>Co je vidět</th>
+            <th>Dopad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-oblast">Meta</td>
+            <td class="td-vidim">8,27 mil. platformově vs. 641 tis. v GA4</td>
+            <td><span class="pill">velký překryv</span>atribuční překryv, nutné číst opatrně</td>
+          </tr>
+          <tr>
+            <td class="td-oblast">Google Ads</td>
+            <td class="td-vidim">4,46 mil. v GA4 vs. 2,80 mil. v platformě</td>
+            <td><span class="pill">konzistentní</span>GA4 přisuzuje více — dobře použitelný kanál</td>
+          </tr>
+          <tr>
+            <td class="td-oblast">Sklik</td>
+            <td class="td-vidim">1,42 mil. v GA4 za pouhých 7 570 Kč</td>
+            <td><span class="pill">extrémní efektivita</span>na české vyhledávání</td>
+          </tr>
+          <tr>
+            <td class="td-oblast">Klaviyo</td>
+            <td class="td-vidim">4,20 mil. atribuce při 61 kampaních</td>
+            <td><span class="pill">retence</span>email drží retenci i opakované nákupy</td>
+          </tr>
+          <tr>
+            <td class="td-oblast">SMS</td>
+            <td class="td-vidim">3,17 mil. ze 2 kampaní</td>
+            <td><span class="pill">boost</span>silný krátkodobý prodejní boost</td>
+          </tr>
+          <tr>
+            <td class="td-oblast">Affiliate</td>
+            <td class="td-vidim">3,20 mil. a 292 aktivních partnerů</td>
+            <td><span class="pill">síť</span>pořád přináší významný objem</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ── DETAILNÍ REPORTY ── -->
+    <div id="reporty" class="section-header">
+      <h2>Detailní reporty</h2>
+      <div class="line"></div>
+    </div>
+    <div class="reports-grid">
+      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
+        <div class="rep-icon">📊</div>
+        <div class="rep-title">Kompletní zdroje tržeb</div>
+        <div class="rep-dest">reklamy-dashboard</div>
+        <div class="rep-arrow">Otevřít →</div>
+      </a>
+      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
+        <div class="rep-icon">📘</div>
+        <div class="rep-title">Meta Ads detail</div>
+        <div class="rep-dest">reklamy-dashboard</div>
+        <div class="rep-arrow">Otevřít →</div>
+      </a>
+      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
+        <div class="rep-icon">🔴</div>
+        <div class="rep-title">Google Ads detail</div>
+        <div class="rep-dest">reklamy-dashboard</div>
+        <div class="rep-arrow">Otevřít →</div>
+      </a>
+      <a href="https://rkonfal.github.io/klaviyo-dashboard/" class="rep-card">
+        <div class="rep-icon">📧</div>
+        <div class="rep-title">Klaviyo detail</div>
+        <div class="rep-dest">klaviyo-dashboard</div>
+        <div class="rep-arrow">Otevřít →</div>
+      </a>
+      <a href="https://rkonfal.github.io/sms-dashboard/" class="rep-card">
+        <div class="rep-icon">💬</div>
+        <div class="rep-title">SMS detail</div>
+        <div class="rep-dest">sms-dashboard</div>
+        <div class="rep-arrow">Otevřít →</div>
+      </a>
+    </div>
+
+    <!-- ── POZNÁMKA KE ZDROJŮM ── -->
+    <div class="highlight-box">
+      <div class="hl-title">Poznámka ke zdrojům</div>
+      <p>Přehled je sestavený z ověřených březnových reportů a warehouse čísel za 1.–31. 3. 2026. Tržby dle ABRA Flexi P&amp;L jsou referenčním číslem. Platform attribution a GA4 last-click atribuce se liší v metodologii — oba pohledy jsou záměrně zobrazeny vedle sebe. Součet platform attribution (21,64 mil.) překračuje skutečné tržby (16,13 mil.) právě proto, že jeden nákup bývá připsaný více kanálům současně.</p>
+    </div>
+
+  </div><!-- /content -->
+
+  <footer class="page-footer">
+    Přehled je sestavený z ověřených březnových reportů a warehouse čísel za 1.–31. 3. 2026. &nbsp;·&nbsp; Diamond Plus · Království TianDe · Interní dokument
+  </footer>
+
+</div><!-- /main -->
+
+</body>
+</html>
