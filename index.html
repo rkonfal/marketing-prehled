@@ -22,7 +22,6 @@
       --text:         #1e1e2f;
       --text-muted:   #6b7280;
       --border:       #e5e7eb;
-      --sidebar-w:    260px;
       --radius:       12px;
     }
 
@@ -45,94 +44,8 @@
       line-height: 1.5;
     }
 
-    /* ── SIDEBAR ── */
-    .sidebar {
-      width: var(--sidebar-w);
-      min-height: 100vh;
-      background: linear-gradient(180deg, var(--brand-dark) 0%, var(--brand) 100%);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      position: fixed;
-      top: 0; left: 0; bottom: 0;
-      overflow-y: auto;
-      z-index: 100;
-      transition: transform 0.25s ease;
-    }
-    .sidebar.hidden { transform: translateX(-100%); }
-
-    .sidebar-logo {
-      padding: 1.5rem 1.25rem 1rem;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-    }
-    .sidebar-logo h2 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #fff;
-      margin-bottom: 0.15rem;
-    }
-    .sidebar-logo span {
-      font-size: 0.72rem;
-      color: rgba(255,255,255,0.55);
-      letter-spacing: 0.04em;
-    }
-
-    .sidebar-section-label {
-      font-size: 0.63rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
-      padding: 0.9rem 1.25rem 0.3rem;
-    }
-
-    .sidebar-reports,
-    .sidebar-nav {
-      display: flex;
-      flex-direction: column;
-      padding: 0.25rem 0.75rem;
-    }
-    .sidebar-reports a,
-    .sidebar-nav a {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.45rem 0.6rem;
-      border-radius: 7px;
-      color: rgba(255,255,255,0.75);
-      text-decoration: none;
-      font-size: 0.82rem;
-      transition: background 0.15s, color 0.15s;
-    }
-    .sidebar-reports a:hover,
-    .sidebar-nav a:hover {
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-    }
-    .sidebar-reports a.report-active,
-    .sidebar-nav a.active {
-      background: rgba(255,255,255,0.18);
-      color: #fff;
-      font-weight: 700;
-    }
-    .sidebar-divider {
-      height: 1px;
-      background: rgba(255,255,255,0.1);
-      margin: 0.5rem 1.25rem;
-    }
-    .sidebar-footer {
-      margin-top: auto;
-      padding: 1rem 1.25rem;
-      font-size: 0.68rem;
-      color: rgba(255,255,255,0.4);
-      line-height: 1.5;
-      border-top: 1px solid rgba(255,255,255,0.1);
-    }
-
     /* ── MAIN CONTENT ── */
     .main {
-      margin-left: var(--sidebar-w);
       flex: 1;
       min-width: 0;
       display: flex;
@@ -153,16 +66,7 @@
       z-index: 50;
     }
     .topbar-left { display: flex; align-items: center; gap: 0.75rem; }
-    .menu-btn {
-      display: none;
-      background: none;
-      border: none;
-      font-size: 1.3rem;
-      cursor: pointer;
-      color: var(--text);
-      padding: 0.25rem;
-    }
-    .topbar h1 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.topbar h1 { font-size: 1.05rem; font-weight: 700; color: var(--text); }
     .topbar-subtitle { font-size: 0.78rem; color: var(--text-muted); }
     .topbar-right { display: flex; align-items: center; gap: 0.75rem; }
     .theme-btn {
@@ -390,36 +294,6 @@
       color: #92400e;
     }
 
-    /* ── REPORT LINK CARDS ── */
-    .reports-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    .rep-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      padding: 1rem 1.1rem;
-      text-decoration: none;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-      transition: box-shadow 0.15s, border-color 0.15s, transform 0.15s;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-    }
-    .rep-card:hover {
-      border-color: var(--brand-light);
-      box-shadow: 0 4px 14px rgba(92,36,80,0.13);
-      transform: translateY(-2px);
-    }
-    .rep-icon { font-size: 1.35rem; }
-    .rep-title { font-size: 0.81rem; font-weight: 700; line-height: 1.3; }
-    .rep-dest  { font-size: 0.68rem; color: var(--text-muted); }
-    .rep-arrow { margin-top: auto; font-size: 0.72rem; color: var(--brand); font-weight: 600; }
-
     /* ── FOOTER ── */
     .page-footer {
       text-align: center;
@@ -434,67 +308,15 @@
     @media (max-width: 1100px) {
       .kpi-grid     { grid-template-columns: repeat(2, 1fr); }
       .channel-grid { grid-template-columns: repeat(2, 1fr); }
-      .reports-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 900px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar.open { transform: translateX(0); }
-      .main { margin-left: 0; }
-      .menu-btn { display: block; }
     }
     @media (max-width: 600px) {
       .kpi-grid     { grid-template-columns: 1fr; }
       .channel-grid { grid-template-columns: 1fr; }
-      .reports-grid { grid-template-columns: repeat(2, 1fr); }
       .content { padding: 1rem; }
-    }
-    @media (max-width: 400px) {
-      .reports-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-<!-- ═══ SIDEBAR ═══ -->
-<aside class="sidebar" id="sidebar">
-  <div class="sidebar-logo">
-    <h2>DIAMOND PLUS</h2>
-    <span>Království TianDe</span>
-  </div>
-
-  <div class="sidebar-section-label">Reporty</div>
-  <nav class="sidebar-reports">
-    <a href="https://rkonfal.github.io/diamond-plus-portal/"><span>🏠</span> Portál</a>
-    <a href="https://rkonfal.github.io/diamond-plus-report/"><span>💰</span> Hospodaření</a>
-    <a href="https://rkonfal.github.io/inventory-dashboard/"><span>📋</span> Sklad</a>
-    <a href="https://rkonfal.github.io/4px-kpi-dashboard/"><span>📊</span> Expedice</a>
-    <a href="https://rkonfal.github.io/4px-carriers/"><span>🚚</span> Přepravci</a>
-    <a href="https://rkonfal.github.io/eshop-dashboard/"><span>🛒</span> E-shop</a>
-    <a href="https://rkonfal.github.io/4px-obalovy-material/"><span>📦</span> Obaly</a>
-    <a href="https://rkonfal.github.io/balicky-dashboard/"><span>🎁</span> Balíčky</a>
-    <a href="https://rkonfal.github.io/skupiny-dashboard/"><span>👥</span> Skupiny</a>
-    <a href="https://rkonfal.github.io/expirace-dashboard/"><span>⏰</span> Expirace</a>
-    <a href="https://rkonfal.github.io/novi-zakaznici/"><span>👤</span> Noví zákazníci</a>
-    <a href="https://rkonfal.github.io/reklamy-dashboard/"><span>📢</span> Reklamy</a>
-    <a href="https://rkonfal.github.io/sms-dashboard/"><span>📱</span> SMS</a>
-    <a href="https://rkonfal.github.io/klaviyo-dashboard/"><span>📧</span> Klaviyo</a>
-    <a href="https://rkonfal.github.io/marketing-prehled/" class="report-active"><span>📈</span> Marketing přehled</a>
-  </nav>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">Na stránce</div>
-  <nav class="sidebar-nav">
-    <a href="#kpi" class="active">KPI přehled</a>
-    <a href="#kanalove-karty">Kanálové karty</a>
-    <a href="#zaver">Co z toho plyne</a>
-    <a href="#reporty">Detailní reporty</a>
-  </nav>
-
-  <div class="sidebar-footer">
-    Vygenerováno 14.04.2026<br>
-    Březen 2026 · Warehouse + GA4 + Platformy
-  </div>
-</aside>
 
 <!-- ═══ MAIN ═══ -->
 <div class="main" id="main">
@@ -502,7 +324,6 @@
   <!-- Topbar -->
   <div class="topbar">
     <div class="topbar-left">
-      <button class="menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
       <div>
         <div class="topbar h1" style="font-size:1.05rem;font-weight:700;">Marketingový přehled</div>
         <div class="topbar-subtitle">Konsolidovaná atribuce a výkon kanálů</div>
@@ -701,44 +522,6 @@
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <!-- ── DETAILNÍ REPORTY ── -->
-    <div id="reporty" class="section-header">
-      <h2>Detailní reporty</h2>
-      <div class="line"></div>
-    </div>
-    <div class="reports-grid">
-      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
-        <div class="rep-icon">📊</div>
-        <div class="rep-title">Kompletní zdroje tržeb</div>
-        <div class="rep-dest">reklamy-dashboard</div>
-        <div class="rep-arrow">Otevřít →</div>
-      </a>
-      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
-        <div class="rep-icon">📘</div>
-        <div class="rep-title">Meta Ads detail</div>
-        <div class="rep-dest">reklamy-dashboard</div>
-        <div class="rep-arrow">Otevřít →</div>
-      </a>
-      <a href="https://rkonfal.github.io/reklamy-dashboard/" class="rep-card">
-        <div class="rep-icon">🔴</div>
-        <div class="rep-title">Google Ads detail</div>
-        <div class="rep-dest">reklamy-dashboard</div>
-        <div class="rep-arrow">Otevřít →</div>
-      </a>
-      <a href="https://rkonfal.github.io/klaviyo-dashboard/" class="rep-card">
-        <div class="rep-icon">📧</div>
-        <div class="rep-title">Klaviyo detail</div>
-        <div class="rep-dest">klaviyo-dashboard</div>
-        <div class="rep-arrow">Otevřít →</div>
-      </a>
-      <a href="https://rkonfal.github.io/sms-dashboard/" class="rep-card">
-        <div class="rep-icon">💬</div>
-        <div class="rep-title">SMS detail</div>
-        <div class="rep-dest">sms-dashboard</div>
-        <div class="rep-arrow">Otevřít →</div>
-      </a>
     </div>
 
     <!-- ── POZNÁMKA KE ZDROJŮM ── -->
